@@ -571,6 +571,7 @@ static void start_webserver(void)
 void app_main(void)
 {
     ESP_LOGI(TAG, "Web server boot; reset reason=%d", (int)esp_reset_reason());
+    stm32_pins_init();
     if (strcmp(CONFIG_ESP_WIFI_SSID, "YOUR_WIFI_SSID") == 0 ||
         strlen(CONFIG_ESP_WIFI_SSID) == 0) {
         ESP_LOGE(TAG, "Wi-Fi is not configured! Set SSID/password in menuconfig -> ESP32 Web Server Configuration; rebuild and flash.");
