@@ -1,0 +1,12 @@
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:14:10:Protocol_Crc32	12	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:21:13:feed_byte	296	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:16:13:defaults	24	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:19:13:send.part.0	24	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:18:16:save	48	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:27:6:HAL_UART_RxCpltCallback	16	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:28:6:HAL_UART_ErrorCallback	8	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:29:6:HAL_UART_TxCpltCallback	0	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:30:6:Protocol_Init	24	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:31:6:Protocol_Task	336	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:32:6:Protocol_SetMeasurements	16	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/protocol.c:46:6:Protocol_Debug	32	static

@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug HeatPumpController with ST-LINK",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "gdb": "C:/Users/Yurii/AppData/Local/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb.exe",
+            "deviceName": "STM32F405RGT6",
+            "deviceCore": "Cortex-M4",
+            "program": "${workspaceFolder}/build/Debug/HeatPumpController.elf",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/HeatPumpController.elf"
+                }
+            ],
+            "showDevDebugOutput": "raw"
+        }
+    ]
+}

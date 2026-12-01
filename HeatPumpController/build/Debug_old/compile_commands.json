@@ -1,0 +1,26 @@
+[
+{
+  "directory": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug",
+  "command": "C:\\Users\\Yurii\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\14.3.1+st.2\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX -I\"E:/PROGRAM/Тепловий насос Управління/test/gggg/Inc\" -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -o CMakeFiles\\gggg.dir\\Src\\syscall.c.obj -c \"E:\\PROGRAM\\Тепловий насос Управління\\test\\gggg\\Src\\syscall.c\"",
+  "file": "E:/PROGRAM/Тепловий насос Управління/test/gggg/Src/syscall.c",
+  "output": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug/CMakeFiles/gggg.dir/Src/syscall.c.obj"
+},
+{
+  "directory": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug",
+  "command": "C:\\Users\\Yurii\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\14.3.1+st.2\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX -I\"E:/PROGRAM/Тепловий насос Управління/test/gggg/Inc\" -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -o CMakeFiles\\gggg.dir\\Src\\sysmem.c.obj -c \"E:\\PROGRAM\\Тепловий насос Управління\\test\\gggg\\Src\\sysmem.c\"",
+  "file": "E:/PROGRAM/Тепловий насос Управління/test/gggg/Src/sysmem.c",
+  "output": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug/CMakeFiles/gggg.dir/Src/sysmem.c.obj"
+},
+{
+  "directory": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug",
+  "command": "C:\\Users\\Yurii\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\14.3.1+st.2\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX -I\"E:/PROGRAM/Тепловий насос Управління/test/gggg/Inc\" -fdata-sections -ffunction-sections -Wl,--gc-sections -Wno-comment -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -o CMakeFiles\\gggg.dir\\Src\\main.c.obj -c \"E:\\PROGRAM\\Тепловий насос Управління\\test\\gggg\\Src\\main.c\"",
+  "file": "E:/PROGRAM/Тепловий насос Управління/test/gggg/Src/main.c",
+  "output": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug/CMakeFiles/gggg.dir/Src/main.c.obj"
+},
+{
+  "directory": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug",
+  "command": "C:\\Users\\Yurii\\AppData\\Local\\stm32cube\\bundles\\gnu-tools-for-stm32\\14.3.1+st.2\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DRTE_DEVICE_STARTUP_STM32F4XX -I\"E:/PROGRAM/Тепловий насос Управління/test/gggg/Inc\" -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mlittle-endian -mthumb -std=gnu11 -fstack-usage -Wall -Wextra -Wpedantic -Wno-unused-parameter -O0 -g3 -ggdb -x assembler-with-cpp -MMD -MP -o CMakeFiles\\gggg.dir\\Src\\startup_stm32f405xx.S.obj -c \"E:\\PROGRAM\\Тепловий насос Управління\\test\\gggg\\Src\\startup_stm32f405xx.S\"",
+  "file": "E:/PROGRAM/Тепловий насос Управління/test/gggg/Src/startup_stm32f405xx.S",
+  "output": "E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug/CMakeFiles/gggg.dir/Src/startup_stm32f405xx.S.obj"
+}
+]

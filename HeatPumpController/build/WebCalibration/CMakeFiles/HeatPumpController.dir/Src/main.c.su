@@ -1,0 +1,9 @@
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:84:5:main	72	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:191:6:SystemClock_Config	88	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:237:13:MX_SPI1_Init	8	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:277:13:MX_TIM2_Init	48	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:330:13:MX_USART1_UART_Init	8	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:348:13:MX_GPIO_Init	48	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:400:13:DrawMenu	216	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:490:6:HAL_TIM_IC_CaptureCallback	24	static
+E:/PROGRAM/HeatPumpControl/HeatPumpController/Src/main.c:507:6:Error_Handler	4	static,ignoring_inline_asm

@@ -1,0 +1,17 @@
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:8:13:us	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:9:13:select_pin	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:10:13:out	40	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:11:13:in	32	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:12:16:rd	8	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:13:16:reset	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:14:13:wb	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:15:16:rb	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:16:13:wc	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:17:16:rc	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:20:6:DS18B20_Init	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:21:9:DS18B20_Scan	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:60:9:DS18B20_GetCount	4	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:61:9:DS18B20_ReadTemperatureAt	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:76:9:DS18B20_StartConversion	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:81:9:DS18B20_ReadScratchpadTemperature	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/ds18b20.c:88:9:DS18B20_ReadTemperature	16	static

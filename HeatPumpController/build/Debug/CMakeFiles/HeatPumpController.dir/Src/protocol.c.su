@@ -1,0 +1,15 @@
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:13:10:Protocol_Crc32	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:14:17:cc	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:15:13:defaults	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:16:13:load	32	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:17:16:save	56	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:18:13:send	24	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:19:13:process	48	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:20:13:feed_byte	304	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:26:6:HAL_UART_RxCpltCallback	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:27:6:HAL_UART_ErrorCallback	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:28:6:HAL_UART_TxCpltCallback	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:29:6:Protocol_Init	16	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:30:6:Protocol_Task	296	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:31:6:Protocol_SetMeasurements	304	static
+E:/PROGRAM/Тепловий насос Управління/test/HeatPumpController/Src/protocol.c:49:6:Protocol_Debug	40	static

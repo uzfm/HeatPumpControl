@@ -1,0 +1,8 @@
+# ninja log v7
+64	170	8148953607522900	CMakeFiles/gggg.dir/Src/main.c.obj	3395e5f1ab73aa9b
+67	171	8148953607542735	CMakeFiles/gggg.dir/Src/startup_stm32f405xx.S.obj	337b1fcb71f49a92
+61	193	8148953607492772	CMakeFiles/gggg.dir/Src/sysmem.c.obj	eeabf4ba98ee6415
+11	318	8148953606992774	CMakeFiles/gggg.dir/Src/syscall.c.obj	fa03011251e2c3a8
+10	131	8148957609014028	gggg.elf	2f741d8e6bdc5ff1
+1	79	8148959945978021	build.ninja	27dff6ae3960880e
+1	79	8148959945938023	E:/PROGRAM/Тепловий насос Управління/test/gggg/build/Debug/cmake_install.cmake	27dff6ae3960880e

@@ -1,0 +1,15 @@
+menu "ESP32 Web Server Configuration"
+
+    config ESP_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "YOUR_WIFI_SSID"
+        help
+            Name of the 2.4 GHz Wi-Fi network to connect to.
+
+    config ESP_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default "YOUR_WIFI_PASSWORD"
+        help
+            Password for the Wi-Fi network.
+
+endmenu

@@ -1,0 +1,6 @@
+# ESP-IDF build output
+build/
+private/
+managed_components/
+.DS_Store
+.vscode/.browse.c_cpp.db*
