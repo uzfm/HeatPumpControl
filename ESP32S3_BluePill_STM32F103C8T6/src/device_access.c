@@ -143,7 +143,7 @@ static esp_err_t password_change(httpd_req_t *r){
 }
 static esp_err_t auth_status(httpd_req_t *r){return authorized(r)?json(r,"200 OK","{\"ok\":true,\"https\":true}"):json(r,"401 Unauthorized","{\"error\":\"unauthorized\"}");}
 static esp_err_t guarded(httpd_req_t *r){
- if(!authorized(r)){if(r->method==HTTP_GET&&(!strcmp(r->uri,"/settings")||!strcmp(r->uri,"/")))return local_peer(r)?login_page(r):json(r,"403 Forbidden","{\"error\":\"Local access only\"}");return json(r,"401 Unauthorized","{\"error\":\"HTTPS login required\"}");}
+ if(!authorized(r)){if(r->method==HTTP_GET&&!strcmp(r->uri,"/")){char host[96]={0};if(httpd_req_get_hdr_value_str(r,"Host",host,sizeof(host))!=ESP_OK)strcpy(host,"192.168.0.9:81");char *port=strstr(host,":81");if(port)*port=0;char location[128];snprintf(location,sizeof(location),"http://%s/",host);httpd_resp_set_status(r,"302 Found");httpd_resp_set_hdr(r,"Location",location);return httpd_resp_sendstr(r,"Перехід до основної панелі");}if(r->method==HTTP_GET&&strcmp(r->uri,"/settings")==0)return local_peer(r)?login_page(r):json(r,"403 Forbidden","{\"error\":\"Local access only\"}");return json(r,"401 Unauthorized","{\"error\":\"HTTPS login required\"}");}
  route_t *route=r->user_ctx;void *ctx=r->user_ctx;r->user_ctx=route->uri.user_ctx;esp_err_t result=route->uri.handler(r);r->user_ctx=ctx;return result;
 }
 static esp_err_t ca_download(httpd_req_t *r){httpd_resp_set_type(r,"application/x-pem-file");httpd_resp_set_hdr(r,"Content-Disposition","attachment; filename=HeatPump-Local-CA.pem");return httpd_resp_send(r,(const char*)_binary_device_ca_pem_start,_binary_device_ca_pem_end-_binary_device_ca_pem_start-1);}
@@ -172,7 +172,7 @@ void device_access_start(void){
   credential_iterations=HP_PASSWORD_ITERATIONS;memcpy(salt,initial_salt,16);memcpy(password_hash,initial_hash,32);memcpy(record,&credential_iterations,4);memcpy(record+4,salt,16);memcpy(record+20,password_hash,32);
   ESP_ERROR_CHECK(nvs_set_blob(nv,"creds_v2",record,sizeof(record)));ESP_ERROR_CHECK(nvs_set_u8(nv,"pw_revision",1));ESP_ERROR_CHECK(nvs_commit(nv));
  }
- httpd_ssl_config_t c=HTTPD_SSL_CONFIG_DEFAULT();c.port_secure=81;c.httpd.ctrl_port=32769;c.httpd.max_uri_handlers=64;c.httpd.stack_size=12288;c.httpd.max_open_sockets=4;c.httpd.lru_purge_enable=true;c.httpd.recv_wait_timeout=8;c.httpd.send_wait_timeout=8;c.tls_handshake_timeout_ms=8000;
+ httpd_ssl_config_t c=HTTPD_SSL_CONFIG_DEFAULT();c.port_secure=81;c.httpd.ctrl_port=32769;c.httpd.max_uri_handlers=64;c.httpd.stack_size=12288;c.httpd.max_open_sockets=6;c.httpd.lru_purge_enable=true;c.httpd.recv_wait_timeout=5;c.httpd.send_wait_timeout=30;c.tls_handshake_timeout_ms=8000;
  c.servercert=_binary_device_tls_pem_start;c.servercert_len=_binary_device_tls_pem_end-_binary_device_tls_pem_start;c.prvtkey_pem=_binary_device_tls_key_pem_start;c.prvtkey_len=_binary_device_tls_key_pem_end-_binary_device_tls_key_pem_start;
  ESP_ERROR_CHECK(httpd_ssl_start(&secure_server,&c));
  const httpd_uri_t auth[]={ {.uri="/auth/login",.method=HTTP_POST,.handler=login},{.uri="/auth/logout",.method=HTTP_POST,.handler=logout},{.uri="/auth/password",.method=HTTP_POST,.handler=password_change},{.uri="/auth/status",.method=HTTP_GET,.handler=auth_status},{.uri="/login",.method=HTTP_GET,.handler=login_page} };

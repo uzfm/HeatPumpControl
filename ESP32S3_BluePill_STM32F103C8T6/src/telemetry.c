@@ -54,7 +54,7 @@ void telemetry_external_measurement(const uint8_t *p,uint16_t length)
     if(!p||atomic_load(&pause_requested))return;
     hp_measurement_t measured;hp_decode_measurement(p,length,&measured);uint16_t valid=measured.valid_mask;
     snapshot_t next={0};memcpy(next.v,measured.values,sizeof(next.v));next.valid_mask=valid;next.error_mask=measured.error_mask;next.cop=measured.values[10];next.cop_valid=isfinite(next.cop);next.heat=NAN;next.sequence=measured.sequence;next.uptime=esp_timer_get_time()/1000;next.epoch=clock_epoch_ms();next.calibration_revision=1;if(hlw_valid){next.v[6]=current.v[6];next.v[7]=current.v[7];next.v[8]=current.v[8];next.valid_mask|=1u<<11;}
-    Recent item={.epoch=next.epoch};memcpy(item.value,measured.values,sizeof(item.value));
+ Recent item={.epoch=next.epoch};memcpy(item.value,next.v,sizeof(item.value));
  portENTER_CRITICAL(&lock);current=next;rx_packets++;if(recent&&item.epoch>0&&next.uptime-last_recent_ms>=1000){last_recent_ms=next.uptime;recent[recent_pos]=item;recent_pos=(recent_pos+1)%900;if(recent_count<900)recent_count++;}portEXIT_CRITICAL(&lock);
  if(next.epoch>0&&next.uptime-last_record_ms>=stream_record_ms()){
  last_record_ms=next.uptime;char row[768];int n=snprintf(row,sizeof(row),"4,stm32,%lld,%lld,%lu",(long long)next.epoch,(long long)next.uptime,next.sequence);
@@ -62,7 +62,7 @@ void telemetry_external_measurement(const uint8_t *p,uint16_t length)
  n+=snprintf(row+n,sizeof(row)-n,",,");if(next.cop_valid)n+=snprintf(row+n,sizeof(row)-n,"%.4f",next.cop);
  n+=snprintf(row+n,sizeof(row)-n,",%.6f,%.6f",next.electricity,next.thermal_energy);
  for(int i=0;i<9;i++)n+=snprintf(row+n,sizeof(row)-n,",");
- snprintf(row+n,sizeof(row)-n,",%lu,%u\n",(unsigned long)next.calibration_revision,(unsigned)valid);
+ snprintf(row+n,sizeof(row)-n,",%lu,%u\n",(unsigned long)next.calibration_revision,(unsigned)next.valid_mask);
  calibration_t audit={0};audit.revision=next.calibration_revision;for(int i=0;i<9;i++)audit.gain[i]=1;
  storage_submit(row,next.epoch,item.value,&audit,false);
  }

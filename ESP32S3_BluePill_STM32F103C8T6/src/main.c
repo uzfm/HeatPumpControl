@@ -35,7 +35,8 @@
 #include "stream_config.h"
 #include "flow_config.h"
 extern const uint8_t _binary_dashboard_js_start[],_binary_dashboard_js_end[];
-static esp_err_t dashboard_script(httpd_req_t *req){httpd_resp_set_type(req,"application/javascript");httpd_resp_set_hdr(req,"Cache-Control","no-store");return httpd_resp_send(req,(const char*)_binary_dashboard_js_start,_binary_dashboard_js_end-_binary_dashboard_js_start-1);}
+static esp_err_t send_blob(httpd_req_t *req,const uint8_t *start,const uint8_t *end){size_t left=(size_t)(end-start-1);while(left){size_t n=left>1024?1024:left;esp_err_t e=httpd_resp_send_chunk(req,(const char*)start,n);if(e!=ESP_OK)return e;start+=n;left-=n;}return httpd_resp_send_chunk(req,NULL,0);}
+static esp_err_t dashboard_script(httpd_req_t *req){httpd_resp_set_type(req,"application/javascript");httpd_resp_set_hdr(req,"Cache-Control","public, max-age=86400");return send_blob(req,_binary_dashboard_js_start,_binary_dashboard_js_end);}
 #include "restart.h"
 #include "ota_update.h"
 #include "uart_transport.h"
@@ -369,6 +370,7 @@ static void wifi_init(void)
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
     ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 }
 
 static esp_err_t index_get_handler(httpd_req_t *req)
@@ -381,7 +383,7 @@ static esp_err_t index_get_handler(httpd_req_t *req)
     const size_t len = (size_t)(_binary_index_html_end - _binary_index_html_start);
     httpd_resp_set_type(req, "text/html; charset=utf-8");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
-    return httpd_resp_send(req, (const char *)_binary_index_html_start, len);
+    return send_blob(req,_binary_index_html_start,_binary_index_html_end);
 }
 
 static esp_err_t status_get_handler(httpd_req_t *req)
@@ -483,10 +485,10 @@ static void start_webserver(void)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.max_uri_handlers = 40;
-    config.max_open_sockets = 6;
+    config.max_open_sockets = 12;
     config.stack_size = 8192;
     config.lru_purge_enable = true;
-    config.send_wait_timeout = 5;
+    config.send_wait_timeout = 30;
     config.recv_wait_timeout = 5;
     ESP_ERROR_CHECK(httpd_start(&server, &config));
     device_access_start();
