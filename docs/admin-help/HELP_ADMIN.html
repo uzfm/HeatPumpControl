@@ -1,0 +1,19 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HELP_ADMIN — актуальна схема</title>
+<style>body{font:16px system-ui;line-height:1.55;max-width:1100px;margin:auto;padding:24px;color:#173247;background:#f7fbfd}h1,h2{color:#075b78}section{background:#fff;border:1px solid #c8dce5;border-radius:14px;padding:20px;margin:18px 0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c8dce5;padding:9px;text-align:left}th{background:#eaf4f8}.diagram{max-width:100%;max-height:330px;display:block;margin:14px auto}.warn{background:#fff3d5;border-left:5px solid #d48a00;padding:12px}.danger{background:#ffe8e5;border-left:5px solid #c43d32;padding:12px}code,pre{background:#edf5f8;padding:3px 6px;border-radius:5px}</style></head><body>
+<h1>HeatPumpControl — HELP_ADMIN</h1><p><b>Єдина актуальна схема:</b> ESP32-S3 Mini + STM32F103C8T6 Blue Pill.</p>
+<section><h2>1. Повна карта десяти DS18B20</h2><img class="diagram" src="images/ds18b20.svg" alt="DS18B20"><table><tr><th>№</th><th>STM32 GPIO</th><th>Призначення</th><th>Підключення</th></tr>
+<tr><td>01</td><td>PB1</td><td>Вода: вхід</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>02</td><td>PB10</td><td>Вода: вихід</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>03</td><td>PB11</td><td>Фреон: вхід</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>04</td><td>PB12</td><td>Фреон: вихід</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>05</td><td>PB13</td><td>Повітря зовні</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>06</td><td>PB14</td><td>Резерв</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>07</td><td>PB15</td><td>Резерв</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>08</td><td>PC0</td><td>Резерв</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>09</td><td>PC1</td><td>Резерв</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr>
+<tr><td>10</td><td>PC2</td><td>Резерв</td><td>DATA + pull-up 4,7 кОм до 3V3</td></tr></table></section>
+<section><h2>2. Витратомір води</h2><img class="diagram" src="images/flow.svg" alt="Витратомір"><p>Вихід імпульсів витратоміра підключається <b>напряму до PA0</b>. Вхід STM32 приймає 5-вольтовий сигнал.</p><pre>витрата [л/хв] = імпульси за секунду × 60 / 897</pre><p>Параметри: 897 імпульсів/л, вікно вимірювання 1 секунда. Без протоку <code>flow: 0</code> — правильний результат.</p></section>
+<section><h2>3. HLW8032 з R001</h2><img class="diagram" src="images/power.svg" alt="HLW8032"><p>TX HLW8032 → STM32 PA3 / USART2_RX. UART: 4800 8E1, кадр 24 байти. STM32 передає сирі дані, ESP32 обчислює напругу, струм і потужність.</p><p class="danger"><b>Увага:</b> силова частина модуля працює з 230 В.</p></section>
+<section><h2>4. Зв’язок плат і прошивка</h2><img class="diagram" src="images/uart.svg" alt="UART"><table><tr><th>Сигнал</th><th>Підключення</th></tr><tr><td>STM32 TX PA9</td><td>ESP32 GPIO18 RX</td></tr><tr><td>STM32 RX PA10</td><td>ESP32 GPIO17 TX</td></tr><tr><td>STM32 NRST</td><td>ESP32 GPIO5</td></tr><tr><td>BOOT0</td><td>ESP32 GPIO4 або апаратна перемичка</td></tr><tr><td>Режим UART</td><td>115200 8N1</td></tr><tr><td>STM32 HEX</td><td><code>STM32F103C8T6_Blink_STLink/sensor_prod.hex</code></td></tr></table><p>Після прошивки обов’язково зробити reset/run і перевірити <code>/api/telemetry</code>.</p></section>
+<section><h2>5. План реалізації</h2><ol><li>Поточна карта підключення зафіксована саме в цьому HELP_ADMIN.</li><li>Додати до STM32 прошивки 10 каналів DS18B20.</li><li>Передавати PB13 як outdoor, PB14…PC2 як reserve_1…reserve_5.</li><li>Додати всі канали до пакета, API, SD та графіків.</li><li>Прошити через ST-Link і перевірити кожен канал живою телеметрією.</li></ol></section>
+</body></html>
