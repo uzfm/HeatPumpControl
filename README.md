@@ -46,8 +46,8 @@
 
 Активні каталоги:
 
-- `ESP32S3_BluePill_STM32F103C8T6` — єдина актуальна прошивка ESP32-S3.
-- `STM32F103C8T6_Blink_STLink` — єдина актуальна прошивка STM32F103C8T6; виробничий HEX: `sensor_prod.hex`.
+- `ESP32S3_HeatPumpGateway` — єдина актуальна прошивка ESP32-S3.
+- `STM32F103C8T6\HeatPump` — єдина актуальна прошивка STM32F103C8T6; виробничий HEX: `build\Release\HeatPump.hex`.
 - `docs/admin-help` — актуальна інструкція та схема підключення.
 
 Після кожної прошивки обов’язково виконати reset цільової плати та перевірити живу телеметрію: `fresh`, температури, `flow`, `hlw8032_valid`, напругу, струм і потужність. Успішний verify Flash сам по собі не є перевіркою запуску.
@@ -56,3 +56,11 @@
 Захищені налаштування: `https://IP_ESP32:81/`
 
 Старі STM32F4, Luckfox, `HeatPumpController` і `VisualCodeESP32-S3_WEB_SERVER` не є частиною актуальної виробничої схеми.
+# Канонічна схема ESP32-S3 HeatPumpGateway
+
+Для ESP32-S3 використовується тільки нова dual-OTA схема на Flash 4 МБ: два слоти `ota_0` і `ota_1` по `0x1F0000` (2 031 616 байт). Окремий recovery-завантажувач, SD-staging прошивки та старі HTTPS-методи не використовуються.
+
+Основна панель: `http://192.168.0.9/`.
+Налаштування: `http://192.168.0.9:81/settings`.
+Актуальна прошивка: `ESP32S3_HeatPumpGateway/.pio/build/esp32-s3/firmware.bin`.
+
